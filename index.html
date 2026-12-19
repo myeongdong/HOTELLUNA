@@ -205,10 +205,10 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .facility-photo{aspect-ratio:4/2.9; overflow:hidden; background:var(--surface-2)}
 .facility-photo img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .facility-photo--store img{object-position:center 60%}
-.facility-photo--pair{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:100%; gap:2px; background:var(--bg); overflow:hidden}
+.facility-photo--pair{display:grid; grid-template-columns:.42fr .58fr; grid-template-rows:100%; gap:2px; background:var(--bg); overflow:hidden}
 .facility-photo--pair button{display:block; min-width:0; height:100%; overflow:hidden; padding:0; border-radius:0; cursor:zoom-in}
 .facility-photo--pair button img{width:100%; height:100%; object-fit:cover; object-position:34% 50%}
-.facility-photo--pair button.is-kiosk img{object-position:100% 50%}
+.facility-photo--pair button.is-kiosk img{object-position:22% 50%}
 .facility:hover .facility-photo img{transform:scale(1.05)}
 .facility-body{padding:18px 18px 20px}
 .facility-body h3{display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
@@ -654,7 +654,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
         <article class="facility reveal">
           <div class="facility-photo facility-photo--pair" role="group" aria-label="호텔루나 체크인 사진">
             <button type="button" data-gallery="checkin" data-start="0" aria-label="로비·프런트 데스크 사진 크게 보기"><img src="images/lobby-1.jpg" alt="호텔루나 로비와 프런트 체크인 데스크" loading="lazy" decoding="async"></button>
-            <button type="button" class="is-kiosk" data-gallery="checkin" data-start="1" aria-label="무인 셀프 체크인 키오스크 사진 크게 보기"><img src="images/kiosk-1.jpg" alt="호텔루나 무인 셀프 체크인 키오스크와 이용 안내 배너" loading="lazy" decoding="async"></button>
+            <button type="button" class="is-kiosk" data-gallery="checkin" data-start="1" aria-label="어메니티 자판기와 무인 셀프 체크인 키오스크 사진 크게 보기"><img src="images/kiosk-vending.jpg" alt="호텔루나 어메니티 자판기와 무인 셀프 체크인 키오스크" loading="lazy" decoding="async"></button>
           </div>
           <div class="facility-body">
             <h3><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>유인·무인 체크인</h3>
@@ -1002,7 +1002,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
       spec: '프런트 유인 체크인 · 키오스크 비대면 무인 체크인 모두 가능 · 체크인 15:00 / 체크아웃 11:00 · 24시 이후 심야 입실은 비대면 체크인 진행',
       images: [
         ['images/lobby-1.jpg', '로비 · 프런트 체크인 데스크'],
-        ['images/kiosk-1.jpg', '무인 셀프 체크인 키오스크'],
+        ['images/kiosk-vending.jpg', '어메니티 자판기 · 셀프 체크인 키오스크'],
         ['images/lobby-2.jpg', '로비 전경']
       ]
     },
