@@ -205,6 +205,10 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .facility-photo{aspect-ratio:4/2.9; overflow:hidden; background:var(--surface-2)}
 .facility-photo img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .facility-photo--store img{object-position:center 60%}
+.facility-photo--pair{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:100%; gap:2px; background:var(--bg); overflow:hidden}
+.facility-photo--pair button{display:block; min-width:0; height:100%; overflow:hidden; padding:0; border-radius:0; cursor:zoom-in}
+.facility-photo--pair button img{width:100%; height:100%; object-fit:cover; object-position:34% 50%}
+.facility-photo--pair button:last-child img{object-position:56% 50%}
 .facility:hover .facility-photo img{transform:scale(1.05)}
 .facility-body{padding:18px 18px 20px}
 .facility-body h3{display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
@@ -444,7 +448,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
         <li>2026.06 오픈</li>
         <li>핀란드 사우나</li>
         <li>지상·지하 무료 주차</li>
-        <li>키오스크 비대면 체크인</li>
+        <li>유인·무인 체크인 가능</li>
       </ul>
     </div>
   </section>
@@ -456,7 +460,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
         <p class="eyebrow">About Hotel Luna</p>
         <h2 class="section-title">경포의 고요함 위에 지은<br>스물네 개의 방</h2>
         <p class="lead">호텔루나는 2026년 6월, 강릉 경포대 권역에 새로 문을 연 신축 부티크 호텔입니다.</p>
-        <p class="body">바다가 가까운 한적한 자리에서 일출로 하루를 열고, 저녁에는 핀란드 사우나로 하루를 마무리합니다. 모든 객실에는 65인치 대형 TV와 무료 OTT 6종, 비데가 준비되어 있고, 프리미엄 스위트에는 스타일러를 갖췄습니다. 키오스크 비대면 체크인과 넓은 지상·지하 무료 주차장으로 도착부터 출발까지 편안합니다.</p>
+        <p class="body">바다가 가까운 한적한 자리에서 일출로 하루를 열고, 저녁에는 핀란드 사우나로 하루를 마무리합니다. 모든 객실에는 65인치 대형 TV와 무료 OTT 6종, 비데가 준비되어 있고, 프리미엄 스위트에는 스타일러를 갖췄습니다. 프런트 유인 체크인과 키오스크 비대면 무인 체크인 모두 가능하며, 넓은 지상·지하 무료 주차장으로 도착부터 출발까지 편안합니다.</p>
         <dl class="stats">
           <div><dt>총 객실</dt><dd><span class="num">24</span><span class="unit">실</span></dd></div>
           <div><dt>객실 TV</dt><dd><span class="num">65</span><span class="unit">인치</span></dd></div>
@@ -648,10 +652,18 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
           </div>
         </article>
         <article class="facility reveal">
-          <div class="facility-photo"><img src="images/lobby-1.jpg" alt="호텔루나 로비와 체크인 데스크" loading="lazy" decoding="async"></div>
+          <div class="facility-photo facility-photo--pair" role="group" aria-label="호텔루나 로비 사진">
+            <button type="button" data-gallery="checkin" data-start="0" aria-label="로비·프런트 데스크 사진 크게 보기"><img src="images/lobby-1.jpg" alt="호텔루나 로비와 프런트 체크인 데스크" loading="lazy" decoding="async"></button>
+            <button type="button" data-gallery="checkin" data-start="1" aria-label="로비 전경 사진 크게 보기"><img src="images/lobby-2.jpg" alt="호텔루나 로비 전경" loading="lazy" decoding="async"></button>
+          </div>
           <div class="facility-body">
-            <h3><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>키오스크 비대면 체크인</h3>
-            <p>키오스크로 간편하게 비대면 체크인. 24시 이후 심야 입실도 비대면으로 진행됩니다.</p>
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>유인·무인 체크인</h3>
+            <p>프런트 직원이 응대하는 유인 체크인과 키오스크로 진행하는 비대면 무인 체크인 모두 가능합니다. 24시 이후 심야 입실도 비대면으로 진행됩니다.</p>
+            <ul class="facility-tags" aria-label="체크인 이용 안내">
+              <li class="hl">유인 체크인 · 프런트</li>
+              <li class="hl">무인 체크인 · 키오스크</li>
+              <li>심야 비대면 체크인</li>
+            </ul>
           </div>
         </article>
         <article class="facility reveal">
@@ -734,14 +746,14 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
           <p class="rules-note">쾌적한 숙박을 위해 아래 내용을 꼭 확인해 주세요. 추가 요금은 현장 결제입니다.</p>
         </div>
         <ul class="rule-grid reveal">
-          <li class="rule"><strong>체크인 · 체크아웃</strong><span>체크인 15:00 · 체크아웃 11:00</span></li>
+          <li class="rule"><strong>체크인 · 체크아웃</strong><span>체크인 15:00 · 체크아웃 11:00 · 유인(프런트)·무인(키오스크) 체크인 모두 가능</span></li>
           <li class="rule"><strong>인원 추가</strong><span>36개월 이상 1인 20,000원 (현장 결제)</span></li>
           <li class="rule"><strong>얼리 체크인 · 레이트 체크아웃</strong><span>1시간당 10,000원 · 얼리 체크인은 당일 프론트 사전 문의</span></li>
           <li class="rule"><strong>전 구역 금연</strong><span>흡연은 로비 입구 지정 장소에서만 가능합니다</span></li>
           <li class="rule"><strong>반려동물 · 취사</strong><span>반려동물 동반 불가 · 객실과 테라스에서 취사 및 취사도구 반입 불가</span></li>
           <li class="rule"><strong>음식물 반입 제한</strong><span>객실 관리를 위해 대게·홍어 등 냄새 강한 음식은 반입할 수 없습니다</span></li>
           <li class="rule"><strong>신분증 확인</strong><span>입실 시 신분증 확인 필수 · 미성년자는 보호자 동반 시에만 입실 가능</span></li>
-          <li class="rule"><strong>심야 입실</strong><span>24시 이후 입실은 비대면 체크인으로 진행됩니다</span></li>
+          <li class="rule"><strong>심야 입실</strong><span>24시 이후 입실은 키오스크 비대면 무인 체크인으로 진행됩니다</span></li>
         </ul>
       </div>
     </div>
@@ -982,6 +994,15 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
         ['images/room-deluxe-05.jpg', '디럭스룸'],
         ['images/room-deluxe-06.jpg', '디럭스룸'],
         ['images/room-deluxe-07.jpg', '디럭스룸']
+      ]
+    },
+    checkin: {
+      label: 'CHECK-IN',
+      title: '유인·무인 체크인',
+      spec: '프런트 유인 체크인 · 키오스크 비대면 무인 체크인 모두 가능 · 체크인 15:00 / 체크아웃 11:00 · 24시 이후 심야 입실은 비대면 체크인 진행',
+      images: [
+        ['images/lobby-1.jpg', '로비 · 프런트 체크인 데스크'],
+        ['images/lobby-2.jpg', '로비 전경']
       ]
     },
     sauna: {
