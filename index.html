@@ -230,7 +230,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .contact-meta strong{display:block; font-size:12.5px; font-weight:500; letter-spacing:.08em; color:var(--muted)}
 .contact-meta span{display:block; margin-top:3px; font-size:14.5px; color:var(--ink)}
 .contact-photo{position:relative; min-height:340px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line)}
-.contact-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.contact-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 50%}
 .contact-photo figcaption{position:absolute; left:16px; bottom:16px; padding:8px 12px; border-radius:10px; background:rgba(9,22,28,.62); color:#F8F3E8; font-size:12.5px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 
 /* footer */
@@ -306,7 +306,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
   .room-card.featured{display:block}
   .room-card.featured .room-photo{aspect-ratio:4/3; min-height:0}
   .room-card.featured .room-body{padding:24px 26px 26px}
-  .contact-photo{min-height:250px}
+  .contact-photo{min-height:0; aspect-ratio:3/2}
   .announce-inner{font-size:11.5px; letter-spacing:.12em; gap:10px}
   .announce .hide-sm{display:none}
 }
@@ -749,7 +749,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
           </div>
         </div>
         <figure class="contact-photo reveal">
-          <img src="images/exterior-4.jpg" alt="호텔루나 건물 외관" loading="lazy" decoding="async">
+          <img src="images/location-building.jpg" alt="호텔루나 건물 전경 및 지상 주차장" loading="lazy" decoding="async">
           <figcaption>HOTEL LUNA · 강원특별자치도 강릉시 사천면 안현로 85-39</figcaption>
         </figure>
       </div>
