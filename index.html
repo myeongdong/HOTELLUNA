@@ -204,11 +204,15 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .facility{background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
 .facility-photo{aspect-ratio:4/2.9; overflow:hidden; background:var(--surface-2)}
 .facility-photo img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.facility-photo--store img{object-position:center 60%}
 .facility:hover .facility-photo img{transform:scale(1.05)}
 .facility-body{padding:18px 18px 20px}
 .facility-body h3{display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
 .facility-body h3 .ic{width:18px; height:18px; color:var(--accent)}
 .facility-body p{margin-top:8px; font-size:13.5px; line-height:1.68; color:var(--ink-2)}
+.facility-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.facility-tags li{padding:4px 9px; border:1px solid var(--line); border-radius:999px; background:var(--bg); font-size:11.5px; line-height:1.5; color:var(--ink-2)}
+.facility-tags li.hl{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:700}
 .amenities{display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:24px}
 .amenities li{display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:13px; color:var(--ink-2)}
 .amenities .ic{width:15px; height:15px; color:var(--accent)}
@@ -658,10 +662,19 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
           </div>
         </article>
         <article class="facility reveal">
-          <div class="facility-photo"><img src="images/pantry.jpg" alt="호텔루나 휴게공간과 매점" loading="lazy" decoding="async"></div>
+          <div class="facility-photo facility-photo--store"><img src="images/store-24h.jpg" alt="호텔루나 24시간 무인 매점" loading="lazy" decoding="async"></div>
           <div class="facility-body">
-            <h3><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>휴게공간 · 매점</h3>
-            <p>간단한 매점이 있는 휴게공간. 07:00 – 23:00 동안 자유롭게 이용하실 수 있습니다.</p>
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>24시 무인 매점</h3>
+            <p>24시간 무인으로 운영되는 매점. 주류 · 음료 · 커피 · 스낵 · 냉동식품 · 아이스크림을 언제든 자유롭게 이용하실 수 있습니다.</p>
+            <ul class="facility-tags" aria-label="24시 무인 매점 취급 품목">
+              <li class="hl">24시간 무인 운영</li>
+              <li>주류</li>
+              <li>음료</li>
+              <li>커피</li>
+              <li>스낵</li>
+              <li>냉동식품</li>
+              <li>아이스크림</li>
+            </ul>
           </div>
         </article>
       </div>
