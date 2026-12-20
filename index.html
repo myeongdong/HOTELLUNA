@@ -253,6 +253,16 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .contact-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 50%}
 .contact-photo figcaption{position:absolute; left:16px; bottom:16px; padding:8px 12px; border-radius:10px; background:rgba(9,22,28,.62); color:#F8F3E8; font-size:12.5px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 
+/* instagram link */
+.ig-card{display:flex; align-items:center; gap:14px; margin-top:20px; padding:14px 16px; border:1px solid var(--line-strong); border-radius:16px; background:linear-gradient(135deg, var(--accent-soft), rgba(217,185,116,.03) 60%, transparent); transition:border-color .2s ease, background-color .2s ease, transform .2s ease}
+.ig-card:hover{border-color:var(--accent); transform:translateY(-1px)}
+.ig-badge{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none; color:#161106; background:linear-gradient(135deg,#F1D69C,#C9A45C); box-shadow:0 10px 22px -14px rgba(120,86,28,.8)}
+.ig-badge .ic{width:22px; height:22px; stroke-width:1.9}
+.ig-card .ig-text{display:flex; flex-direction:column; min-width:0; line-height:1.4}
+.ig-card .ig-text strong{font-size:15.5px; font-weight:700; letter-spacing:.015em; color:var(--ink)}
+.ig-card .ig-text span{font-size:12.5px; color:var(--muted)}
+.ig-card .ig-arrow{margin-left:auto; width:18px; height:18px; color:var(--accent); flex:none}
+
 /* footer */
 .site-footer{background:var(--footer-bg); color:var(--footer-ink); padding:clamp(48px,6vw,72px) 0 calc(34px + env(safe-area-inset-bottom))}
 .footer-top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--footer-line)}
@@ -260,6 +270,10 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .footer-brand p{margin-top:10px; font-size:13.5px; color:var(--footer-muted)}
 .footer-nav{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13.5px; color:var(--footer-muted)}
 .footer-nav a:hover{color:var(--footer-ink)}
+.footer-ig{display:inline-flex; align-items:center; gap:9px; padding:10px 18px; border:1px solid var(--footer-line); border-radius:999px; font-size:13.5px; font-weight:600; color:var(--footer-ink); transition:border-color .2s ease, background-color .2s ease}
+.footer-ig:hover{border-color:var(--accent); background:rgba(217,185,116,.1)}
+.footer-ig .ic{width:17px; height:17px; color:var(--accent)}
+.footer-ig span{font-weight:500; color:var(--footer-muted)}
 .footer-info{margin-top:24px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; line-height:1.7; color:var(--footer-muted)}
 .footer-info span{white-space:nowrap}
 .footer-info span:not(:last-child)::after{content:"·"; margin-left:18px; opacity:.5}
@@ -396,6 +410,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.5 7v11M3.5 14.5h17V18M20.5 14.5v-3a2 2 0 0 0-2-2H10v5"/><circle cx="6.8" cy="11" r="1.4"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13 4.5 11l5.6-2L12 3.5ZM18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <!-- announcement -->
@@ -775,6 +790,11 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
             <a class="btn btn-secondary" href="https://map.kakao.com/link/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%82%AC%EC%B2%9C%EB%A9%B4%20%EC%95%88%ED%98%84%EB%A1%9C%2085-39" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>카카오맵</a>
             <a class="btn btn-secondary" href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%82%AC%EC%B2%9C%EB%A9%B4%20%EC%95%88%ED%98%84%EB%A1%9C%2085-39" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>네이버지도</a>
           </div>
+          <a class="ig-card" href="https://www.instagram.com/hotelluna2026/" target="_blank" rel="noopener noreferrer" aria-label="호텔루나 인스타그램 @hotelluna2026 (새 창으로 열기)">
+            <span class="ig-badge" aria-hidden="true"><svg class="ic"><use href="#i-instagram"/></svg></span>
+            <span class="ig-text"><strong>@hotelluna2026</strong><span>호텔루나 인스타그램 · 새 소식과 사진 보기</span></span>
+            <svg class="ic ig-arrow" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+          </a>
           <div class="contact-meta">
             <div><strong>주차</strong><span>무료 · 지상·지하 주차장</span></div>
             <div><strong>체크인 / 체크아웃</strong><span>15:00 / 11:00</span></div>
@@ -807,6 +827,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
         <a href="#location">오시는길</a>
         <a href="#top">맨 위로</a>
       </nav>
+      <a class="footer-ig" href="https://www.instagram.com/hotelluna2026/" target="_blank" rel="noopener noreferrer" aria-label="호텔루나 인스타그램 @hotelluna2026 (새 창으로 열기)"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>@hotelluna2026 <span>Instagram</span></a>
     </div>
     <div class="footer-info">
       <span>상호 호텔루나</span>
