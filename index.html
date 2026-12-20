@@ -288,6 +288,22 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 .quick-bar{position:fixed; left:0; right:0; bottom:0; z-index:45; display:none; grid-template-columns:1fr 1fr; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:var(--header-bg); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid var(--line)}
 .quick-bar .btn{min-height:48px; padding:0 14px; font-size:14.5px}
 
+/* background music toggle */
+.bgm-toggle{position:fixed; right:22px; bottom:24px; z-index:55; display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 17px 0 15px; border-radius:999px; border:1px solid var(--line-strong); background:rgba(12,14,16,.78); color:var(--ink-2); -webkit-backdrop-filter:blur(14px) saturate(1.1); backdrop-filter:blur(14px) saturate(1.1); box-shadow:0 16px 32px -20px rgba(0,0,0,.9); transition:border-color .25s ease, color .25s ease, background-color .25s ease, box-shadow .25s ease, transform .2s ease}
+.bgm-toggle:hover{border-color:var(--accent); color:var(--ink); transform:translateY(-1px)}
+.bgm-toggle:active{transform:scale(.97)}
+.bgm-bars{display:inline-flex; align-items:flex-end; gap:2.5px; width:15px; height:14px; flex:none}
+.bgm-bars i{display:block; width:2.5px; height:4px; border-radius:2px; background:currentColor; opacity:.7; transition:height .3s ease, opacity .3s ease}
+.bgm-bars i:nth-child(2){height:8px}
+.bgm-bars i:nth-child(3){height:5px}
+.bgm-toggle .bgm-label{display:inline-block; min-width:4.9em; text-align:left; font-family:var(--font-label); font-size:11.5px; font-weight:600; letter-spacing:.18em; line-height:1; padding-top:2px; white-space:nowrap}
+.bgm-toggle.is-on{border-color:rgba(217,185,116,.6); background:rgba(28,23,13,.82); color:var(--accent); box-shadow:0 16px 32px -18px rgba(0,0,0,.9), 0 0 18px -6px rgba(217,185,116,.35)}
+.bgm-toggle.is-on .bgm-bars i{opacity:1; animation:bgmBar 1.15s ease-in-out infinite}
+.bgm-toggle.is-on .bgm-bars i:nth-child(1){animation-delay:-.25s}
+.bgm-toggle.is-on .bgm-bars i:nth-child(2){animation-delay:-.6s}
+.bgm-toggle.is-on .bgm-bars i:nth-child(3){animation-delay:-.9s}
+@keyframes bgmBar{0%,100%{height:4px}50%{height:13px}}
+
 /* lightbox */
 .lightbox{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:22px}
 .lightbox[hidden]{display:none}
@@ -335,6 +351,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
   .brand-en{font-size:18px; letter-spacing:.13em}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   .quick-bar{display:grid}
+  .bgm-toggle{right:14px; bottom:calc(80px + env(safe-area-inset-bottom)); height:42px; padding:0 15px 0 13px}
   .about-grid,.sauna,.reserve-grid,.contact-grid,.rules{grid-template-columns:1fr}
   .about-media{max-width:560px; margin:0 auto; width:100%}
   .contact-photo{min-height:0; aspect-ratio:3/2}
@@ -386,6 +403,9 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1; transform:none; transition:none}
   *,*::before,*::after{transition:none!important; animation:none!important}
+  .bgm-toggle.is-on .bgm-bars i{height:11px}
+  .bgm-toggle.is-on .bgm-bars i:nth-child(1){height:5px}
+  .bgm-toggle.is-on .bgm-bars i:nth-child(3){height:8px}
 }
 </style>
 </head>
@@ -857,6 +877,13 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 <!-- toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- background music -->
+<audio id="bgmAudio" src="audio/bgm-piano.mp3" loop preload="metadata"></audio>
+<button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+  <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="bgm-label" id="bgmLabel">BGM OFF</span>
+</button>
+
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" hidden>
   <div class="lb-backdrop" data-lb-close></div>
@@ -1193,6 +1220,80 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
     for (var r = 0; r < revealEls.length; r++) io.observe(revealEls[r]);
   } else {
     for (var r2 = 0; r2 < revealEls.length; r2++) revealEls[r2].classList.add('in');
+  }
+
+  /* ---------- Background music ---------- */
+  var bgm = document.getElementById('bgmAudio');
+  var bgmBtn = document.getElementById('bgmToggle');
+  var bgmLabel = document.getElementById('bgmLabel');
+  if (bgm && bgmBtn){
+    var bgmStoppedByUser = false;
+    var bgmWaiting = false;
+    bgm.volume = 0.35;
+
+    function setBgmState(on){
+      bgmBtn.classList.toggle('is-on', on);
+      bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bgmBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+      if (bgmLabel) bgmLabel.textContent = on ? 'BGM ON' : 'BGM OFF';
+    }
+    function stopBgmWaiting(){
+      if (!bgmWaiting) return;
+      bgmWaiting = false;
+      document.removeEventListener('pointerdown', onBgmGesture, true);
+      document.removeEventListener('touchend', onBgmGesture, true);
+      document.removeEventListener('click', onBgmGesture, true);
+    }
+    function armBgm(){
+      if (bgmWaiting || bgmStoppedByUser) return;
+      bgmWaiting = true;
+      document.addEventListener('pointerdown', onBgmGesture, true);
+      document.addEventListener('touchend', onBgmGesture, true);
+      document.addEventListener('click', onBgmGesture, true);
+    }
+    function startBgm(fromGesture){
+      if (bgmStoppedByUser) return;
+      var playResult;
+      try { playResult = bgm.play(); } catch(err){ playResult = null; }
+      if (playResult && typeof playResult.then === 'function'){
+        playResult.then(function(){
+          stopBgmWaiting();
+          setBgmState(true);
+        }, function(){
+          /* Autoplay blocked by the browser: stay quiet and wait for the first interaction. */
+          if (!fromGesture) armBgm();
+        });
+      } else if (playResult === undefined && !bgm.paused){
+        stopBgmWaiting();
+        setBgmState(true);
+      }
+    }
+    function onBgmGesture(e){
+      if (bgmStoppedByUser) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('#bgmToggle')) return;
+      startBgm(true);
+    }
+
+    bgm.addEventListener('play', function(){ setBgmState(true); });
+    bgm.addEventListener('pause', function(){ setBgmState(false); });
+
+    bgmBtn.addEventListener('click', function(){
+      if (bgm.paused){
+        bgmStoppedByUser = false;
+        stopBgmWaiting();
+        startBgm(true);
+      } else {
+        bgmStoppedByUser = true;
+        stopBgmWaiting();
+        bgm.pause();
+        setBgmState(false);
+      }
+    });
+
+    setBgmState(false);
+    startBgm(false);
+    if (bgm.paused) armBgm();
   }
 })();
 </script>
